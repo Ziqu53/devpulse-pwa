@@ -1,0 +1,17 @@
+﻿
+> devpulse-pwa-caching-lab@1.0.0 test
+> node --test tests/lab.test.js
+
+✔ manifest: standalone, start_url, scope и две настоящие PNG-иконки 192/512 (7.0799ms)
+✔ index.html и offline.html: manifest, meta theme-color, регистрация и резервная страница (1.6887ms)
+✔ app.js: beforeinstallprompt.preventDefault и prompt/userChoice/appinstalled; onLine/online/offline (1.3616ms)
+✔ sw.js: версия v2, App Shell, три стратегии, clone(), response.ok, activate cleanup, waitUntil (1.4069ms)
+✔ Express: /api/news — 7 свежих объектов, /api/tips — 5 объектов с задержкой ≥600 мс (941.2356ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1460.2398

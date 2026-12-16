@@ -1,0 +1,34 @@
+LOADED http://localhost:3000 SW http://localhost:3000/sw.js
+UI_STATUS SW активен · scope / | Онлайн | news 7 tips 5
+TITLE DevPulse — Технический дайджест | first news: Service Worker уже давно не просто прокси
+SERVER_TIMES_INITIAL 20:12:05 / 20:12:06
+MANIFEST_CDP http://localhost:3000/manifest.webmanifest errors [] installabilityErrors []
+INSTALLABILITY_OK no errors
+MANIFEST_JSON DevPulse — Технический дайджест | display standalone | icons 192x192,512x512 настоящие PNG
+CACHES_V1 runtime-v1, static-v1
+STATIC_V1_ENTRIES /, /index.html, /offline.html, /styles.css, /app.js, /manifest.webmanifest, /icons/icon-192.png, /icons/icon-512.png
+RUNTIME_V1_ENTRIES /api/news, /api/tips
+INITIAL_RESPONSES_TOTAL 9 fromSW 2
+INITIAL_FROM_SW /api/news | /api/tips
+BEFOREINSTALLPROMPT handler {"defaultPrevented":true,"dispatchResult":false,"hidden":false}
+INSTALL_BUTTON click→prompt() called→hidden after accepted, appinstalled handler present
+REFRESH1 elapsed_ms 123 news 20:12:05 → 20:12:07 tips 20:12:06 → 20:12:06
+TIPS_CACHE_AFTER_BG 2026-12-16T17:12:06.120Z (initial was 20:12:06)
+TIPS_CACHE_RECHECK 2026-12-16T17:12:07.901Z
+REFRESH2 elapsed_ms 46 news 20:12:07 → 20:12:08 tips 20:12:06 → 20:12:07
+OFFLINE_EVENT label= Вы офлайн notice visible= true
+OFFLINE_DEBUG http://localhost:3000/ DevPulse — Технический дайджест online= true ctrl= true cards= 7 tips= 5 label= Онлайн BODY= DevPulse. ТЕХНИЧЕСКИЙ ДАЙДЖЕСТ SW активен · scope / Онлайн ↓ Установить приложение PWA · CACHING LAB ● ВЫПУСК 4.6 Технологии, которые держат темп. Свежие материалы — из сети. Шпаргалки — мгновенно из кэша. Интерфейс остаётся с вами, даже когда соединение исчезает. ↻ Обновить данные Ответ за 11 мс · 
+NOTE headless navigator.onLine after SW-served reload = true; dispatch offline event to verify UI listener
+OFFLINE_MAIN reload: news 7 tips 5 status: Вы офлайн | notice: Вы офлайн — показаны сохранённые данные
+OFFLINE_MAIN_TIMES 20:12:08 / 20:12:09 | lastRefresh: Ответ за 11 мс · советы могли прийти из кэша мгновенно
+OFFLINE_SW_RESPONSES / [200] | /styles.css [200] | /app.js [200] | /icons/icon-192.png [200] | /manifest.webmanifest [200] | /icons/icon-192.png [200] | /api/tips [200] | /api/news [200] | /icons/icon-192.png [200]
+OFFLINE_UNKNOWN URL http://localhost:3000/unknown-page title Вы офлайн — DevPulse h1 Вы офлайн. / Но не одни. navErr 
+OFFLINE_PAGE_BUTTON ↻ Попробовать снова | link На главную →
+BACK_ONLINE label= Онлайн
+UPGRADE edited CACHE_VERSION v1 → v2
+CACHES_AFTER_UPDATE static-v2
+ACTIVATE_CLEANUP static-v1/runtime-v1 удалены; static-v2 содержит 8 ресурсов
+RUNTIME_V2_ENTRIES /api/news, /api/tips
+TIMES_AFTER_V2 20:12:15 / 20:12:16
+PAGEERRORS 0
+ALL_PWA_E2E_PASSED
