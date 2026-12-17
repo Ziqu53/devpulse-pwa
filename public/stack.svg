@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="300" viewBox="0 0 540 300" fill="none" stroke="#12382f" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="orange" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#ff9957"/><stop offset=".45" stop-color="#ff713b"/><stop offset="1" stop-color="#ff632e"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" x2="1" y1="0" y2=".7">
+      <stop stop-color="#e0ffee"/><stop offset="1" stop-color="#85dfb9"/>
+    </linearGradient>
+    <linearGradient id="jade" x1=".1" x2=".95" y1="0" y2="1">
+      <stop stop-color="#45c496"/><stop offset="1" stop-color="#019170"/>
+    </linearGradient>
+    <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0V5" stroke-width="1.25"/>
+    </pattern>
+    <path id="face" d="M-128 0Q-128-5-119-9L-12-62Q0-68 12-62L119-9Q137 0 119 9L12 62Q0 68-12 62L-119 9Q-128 5-128 0Z"/>
+    <path id="front" d="M-128 0V17Q-128 22-119 26L-12 79Q0 85 12 79L119 26Q128 22 128 17V0Z"/>
+    <path id="side" d="M0 65V82Q6 82 12 79L119 26Q128 22 128 17V0Z"/>
+    <g id="details">
+      <path d="M-120 15L-15 67" stroke="#fff9dc" stroke-width="1.3" opacity=".8"/>
+      <path d="M-113 1L-14-48Q-1-55 12-49L92-9" stroke="#fffde7" stroke-width="2.4" opacity=".74"/>
+      <path d="M-91 18L-12 57Q0 63 12 57L101 13" stroke-width="1.15" opacity=".55"/>
+      <g transform="matrix(1 .495 0 1 -115 20)">
+        <circle r="2.75" cx="4" cy="0" fill="#fffdf3" stroke-width="1.4"/>
+        <circle r="2.75" cx="14" cy="0" fill="#fffdf3" stroke-width="1.4"/>
+        <path d="M34 0H82" stroke-width="3.2"/>
+      </g>
+      <g transform="matrix(1 -.495 0 1 17 68)">
+        <path d="M3 0H23" stroke="#fff9dc" stroke-width="2.3"/>
+        <path d="M37-3V3M43-3V3M49-3V3M55-3V3M61-3V3M67-3V3M73-3V3M79-3V3M85-3V3M91-3V3" stroke-width="2"/>
+      </g>
+    </g>
+    <path id="cast" d="M-113-12L-11 38Q0 44 11 38L113-12L12-61Q0-67-12-61Z" fill="#12382f" stroke="none" opacity=".21"/>
+    <g id="cube" stroke-width="2.5">
+      <path d="M-24-11V15L0 28L24 15V-11" fill="currentColor"/>
+      <path d="M0 2V28L24 15V-11Z" fill="#12382f" opacity=".4"/>
+      <path d="M-24-11L0-24L24-11L0 2Z" fill="currentColor"/>
+      <path d="M0 2V28M-18-11L0-20L15-12" stroke-width="1.4"/>
+      <path d="M-19-3V11L-12 15" stroke="#fff8d7" stroke-width="2"/>
+      <path d="M5 4V20L20 12V-3Z" fill="url(#screen)" stroke="none"/>
+    </g>
+    <g id="port">
+      <ellipse rx="9" ry="5.5" cy="3" fill="#12382f" stroke-width="2"/>
+      <ellipse rx="9" ry="5.5" fill="#fafff6" stroke-width="2"/>
+      <ellipse rx="4" ry="2.4" fill="#ff713b" stroke="none"/>
+    </g>
+    <path id="spark" d="M0-19Q2-2 17 0Q2 2 0 19Q-2 2-17 0Q-2-2 0-19Z" fill="currentColor" stroke-width="2"/>
+    <path id="bolt" d="M4-39L46-18L9-6L35 7L-46 39L-14 8L-42-6Z"/>
+  </defs>
+
+  <g stroke-width="2.5">
+    <path d="M193 128L76 188L22 160M183 150L100 192L100 231L147 255M180 110L107 74L49 104V136L85 154L173 110" />
+    <path d="M358 135L435 96V57L469 39M369 153L456 109L519 141L443 180L374 145M369 185L424 212H500" />
+    <path d="M151 62L96 34L56 54M45 192L77 208V241M483 229L437 252L400 234M395 36L360 54M455 89L506 63" stroke-width="1.45" stroke-dasharray="4 6"/>
+    <use href="#port" x="22" y="158"/>
+    <use href="#port" x="147" y="253"/>
+    <use href="#port" x="49" y="103"/>
+    <use href="#port" x="469" y="38"/>
+    <use href="#port" x="519" y="139"/>
+    <use href="#port" x="500" y="210"/>
+    <circle cx="76" cy="188" r="4.3" fill="#fffdf4"/>
+    <circle cx="435" cy="96" r="4.3" fill="#fffdf4"/>
+    <circle cx="424" cy="212" r="4.3" fill="#fffdf4"/>
+    <circle cx="100" cy="193" r="4.3" fill="#fffdf4"/>
+  </g>
+
+  <g transform="translate(270 0)" stroke-width="3">
+    <use href="#face" transform="translate(6 231) scale(1.11 .99)" fill="#12382f" stroke="none" opacity=".15"/>
+    <g transform="translate(0 207)">
+      <use href="#front" fill="#00845d"/>
+      <use href="#side" fill="#006e50"/>
+      <use href="#face" fill="url(#jade)"/>
+      <use href="#cast"/>
+      <use href="#details"/>
+    </g>
+    <g transform="translate(0 142)">
+      <use href="#front" fill="#8ad7b5"/>
+      <use href="#side" fill="#4ab28e"/>
+      <use href="#face" fill="url(#mint)"/>
+      <use href="#cast"/>
+      <use href="#details"/>
+    </g>
+    <g transform="translate(0 77)">
+      <use href="#front" fill="#f36123"/>
+      <use href="#side" fill="#cb4c24"/>
+      <use href="#face" fill="url(#orange)"/>
+      <use href="#details"/>
+      <path d="M-106 0L-64-21L-78-6L-91 2ZM59 7L92-9L108-1L69 18Z" fill="url(#screen)" stroke="none" opacity=".55"/>
+      <use href="#bolt" transform="translate(0 5) scale(1.12)" fill="#12382f"/>
+      <use href="#bolt" transform="translate(0 -2) scale(1.12)" fill="#fff9db"/>
+      <path d="M-36-10L4-39L27-28" stroke="white" stroke-width="2"/>
+    </g>
+  </g>
+
+  <use href="#cube" transform="translate(105 69) scale(1.13)" color="#ff8046"/>
+  <use href="#cube" transform="translate(99 227) scale(.8)" color="#59d3a2"/>
+  <use href="#cube" transform="translate(452 111) scale(1.17)" color="#64dfae"/>
+  <use href="#cube" transform="translate(427 216) scale(.79)" color="#ff8046"/>
+  <use href="#spark" transform="translate(177 33) scale(.94)" color="#ffab31"/>
+  <use href="#spark" transform="translate(375 27) scale(.53)" color="#ff8046"/>
+  <use href="#spark" transform="translate(508 77) scale(.6)" color="#fff9db"/>
+  <use href="#spark" transform="translate(482 172) scale(.88)" color="#ffbd29"/>
+  <use href="#spark" transform="translate(55 221) scale(.63)" color="#fff9db"/>
+  <use href="#spark" transform="translate(38 48) scale(.58)" color="#fff9db"/>
+  <circle cx="150" cy="20" r="3" fill="#12382f"/>
+  <circle cx="500" cy="183" r="3" fill="#12382f"/>
+  <circle cx="393" cy="262" r="3.7" fill="#ff864b" stroke-width="1.8"/>
+  <path d="M391 70L406 55M395 78L414 71M139 135L122 125M136 145L115 143M186 263L170 277M195 270L188 285M28 119H16M22 113V125" stroke-width="2.5"/>
+</svg>

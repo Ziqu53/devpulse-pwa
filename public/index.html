@@ -1,81 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#163c32">
-  <meta name="description" content="DevPulse — технический дайджест с офлайн-доступом и тремя стратегиями кэширования Service Worker.">
-  <title>DevPulse — Технический дайджест</title>
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="icon" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <link rel="stylesheet" href="/styles.css">
+  <title>DevPulse — Технический дайджест</title>
+  <meta name="description" content="Статьи и шпаргалки о разработке PWA. Поиск, закладки и чтение без сети.">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/" aria-label="DevPulse — на главную">
-        <img src="/icons/icon-192.png" width="42" height="42" alt="">
-        <span class="brand-copy"><strong>DevPulse<span>.</span></strong><small>ТЕХНИЧЕСКИЙ ДАЙДЖЕСТ</small></span>
-      </a>
-      <div class="header-tools">
-        <span id="swStatus" class="sw-chip" title="Статус Service Worker"><i></i><span>SW запускается…</span></span>
-        <span id="networkStatus" class="network-chip online" role="status" aria-live="polite"><i></i><span id="networkLabel">Онлайн</span></span>
-        <button id="installBtn" class="install-btn" type="button" hidden><span aria-hidden="true">↓</span> Установить приложение</button>
-      </div>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="/"><img src="/icons/icon-192.png" width="36" height="36" alt="">DevPulse</a>
+      <nav aria-label="Разделы">
+        <a href="#feed">Лента</a>
+        <a href="#tips">Шпаргалки</a>
+        <button id="aboutBtn" aria-haspopup="dialog">О кэше</button>
+      </nav>
+      <div id="networkStatus" role="status"><i></i><span id="networkLabel">Онлайн</span></div>
+      <button id="installBtn" class="outline" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        Установить
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <span class="eyebrow">PWA · CACHING LAB <b>●</b> ВЫПУСК 4.6</span>
-        <h1 id="heroTitle">Технологии, которые<br><em>держат темп.</em></h1>
-        <p>Свежие материалы — из сети. Шпаргалки — мгновенно из кэша. Интерфейс остаётся с вами, даже когда соединение исчезает.</p>
-        <div class="hero-actions">
-          <button id="refreshBtn" class="refresh-btn" type="button"><span class="refresh-icon" aria-hidden="true">↻</span><span id="refreshLabel">Обновить данные</span></button>
-          <span id="lastRefresh" class="last-refresh">Загружаем ленты…</span>
+  <main class="wrap">
+    <div id="offlineNotice" role="status" hidden>Нет соединения. Вы читаете последнюю сохранённую версию дайджеста.</div>
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow"><span></span>Выпуск 4.6 &nbsp; / &nbsp; Веб-разработка</p>
+        <h1 id="headline">Технический дайджест<span>.</span></h1>
+        <p class="lede">Как устроены PWA, что хранит браузер и почему страницы открываются даже без интернета.</p>
+        <div class="refresh-row">
+          <button id="refreshBtn" class="primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M4.6 8.8A8 8 0 0 1 20 10M4 14a8 8 0 0 0 15.4 1.2"/></svg>
+            <span id="refreshLabel">Обновить данные</span>
+          </button>
+          <span id="lastRefresh" role="status"></span>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="signal-card">
-          <div class="signal-top"><span>LIVE SIGNAL</span><span class="signal-live"><i></i>PWA READY</span></div>
-          <svg viewBox="0 0 380 120" role="presentation"><defs><linearGradient id="pulseLine" x1="0" x2="1"><stop offset="0" stop-color="#d5f46a"/><stop offset="1" stop-color="#f5ffd9"/></linearGradient></defs><path class="grid-line" d="M8 30H372M8 60H372M8 90H372"/><path class="pulse-glow" d="M8 70H82L105 70L126 49L149 94L177 17L204 86L225 58L243 70H372"/><path class="pulse-stroke" d="M8 70H82L105 70L126 49L149 94L177 17L204 86L225 58L243 70H372"/><circle cx="177" cy="17" r="6" fill="#f08a64"/></svg>
-          <div class="signal-foot"><span><b>3</b> стратегии кэша</span><span>manifest · sw.js · offline</span></div>
-        </div>
-      </div>
+      <img class="stack" src="/stack.svg" alt="" width="540" height="300">
     </section>
 
-    <div id="offlineNotice" class="offline-notice" role="status" hidden><span class="offline-icon" aria-hidden="true">↯</span><div><strong>Вы офлайн — показаны сохранённые данные</strong><small>Главная и API-ответы взяты из Cache Storage. Попробуйте «Обновить данные», когда связь вернётся.</small></div></div>
-
-    <section class="strategy-strip" aria-label="Три стратегии кэширования">
-      <article class="strategy strategy-cache"><span class="strategy-no">01</span><div><h3>Cache-First <small>статика</small></h3><p>App Shell, CSS, JS и иконки — мгновенно из <code>static</code>.</p></div><span class="strategy-arrow" aria-hidden="true">⚡</span></article>
-      <article class="strategy strategy-network"><span class="strategy-no">02</span><div><h3>Network-First <small>новости</small></h3><p><code>/api/news</code> сначала из сети, при обрыве — последний снимок.</p></div><span class="strategy-arrow" aria-hidden="true">↗</span></article>
-      <article class="strategy strategy-stale"><span class="strategy-no">03</span><div><h3>Stale-While-Revalidate <small>советы</small></h3><p><code>/api/tips</code> сразу из кэша, свежесть догоняет в фоне.</p></div><span class="strategy-arrow" aria-hidden="true">⟳</span></article>
-    </section>
-
-    <div class="feed-layout">
-      <section class="news-column" aria-labelledby="newsTitle">
-        <div class="section-heading">
-          <div><span class="section-kicker"><i></i>NETWORK-FIRST /api/news</span><h2 id="newsTitle">Пульс разработки</h2></div>
-          <div class="server-time"><small>ОТВЕТ СЕРВЕРА</small><time id="newsTime">—</time></div>
+    <div class="layout">
+      <section id="feed" aria-labelledby="feedTitle">
+        <div class="section-head">
+          <h2 id="feedTitle">Лента <span id="articleCount"></span></h2>
+          <time id="newsTime" aria-label="Время обновления новостей">—</time>
         </div>
-        <div id="newsList" class="news-grid" aria-live="polite"><div class="skeleton-card"><i></i><i></i><i></i></div><div class="skeleton-card"><i></i><i></i><i></i></div><div class="skeleton-card"><i></i><i></i><i></i></div><div class="skeleton-card"><i></i><i></i><i></i></div></div>
+        <div class="filters">
+          <label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input id="search" type="search" placeholder="Поиск по статьям" aria-label="Поиск по статьям">
+          </label>
+          <button id="savedOnly" class="outline" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17 6 21Z"/></svg>
+            Закладки <span id="savedCount">0</span>
+          </button>
+        </div>
+        <div id="newsList" aria-live="polite"></div>
       </section>
-
-      <aside class="tips-column" aria-labelledby="tipsTitle">
-        <div class="section-heading tips-heading">
-          <div><span class="section-kicker"><i></i>STALE-WHILE-REVALIDATE</span><h2 id="tipsTitle">Шпаргалки</h2></div>
-          <div class="server-time"><small>ОТВЕТ СЕРВЕРА</small><time id="tipsTime">—</time></div>
+      <aside id="tips" aria-labelledby="tipsTitle">
+        <div class="section-head">
+          <h2 id="tipsTitle">Шпаргалки</h2>
+          <time id="tipsTime" aria-label="Время обновления шпаргалок">—</time>
         </div>
-        <div id="tipsList" class="tips-list" aria-live="polite"><div class="skeleton-tip"><i></i><i></i></div><div class="skeleton-tip"><i></i><i></i></div><div class="skeleton-tip"><i></i><i></i></div></div>
-        <div class="swr-note"><span>750 мс</span><p>Столько занимает ответ <code>/api/tips</code>. Но если кэш уже прогрет, вы увидите эти советы <strong>мгновенно</strong> — обновление уйдёт в фон.</p></div>
+        <div id="tipsList"></div>
       </aside>
     </div>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><span><img src="/icons/icon-192.png" width="22" height="22" alt=""> DevPulse · PWA Caching Lab</span><span>manifest.webmanifest · Service Worker · Cache Storage</span></div></footer>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="wrap">
+    <a href="#headline">DevPulse ↑</a>
+    <div id="swStatus" role="status"><span>SW запускается…</span></div>
+  </footer>
+
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <form method="dialog"><button class="outline" aria-label="Закрыть">✕</button></form>
+    <h2 id="aboutTitle">О кэше</h2>
+    <p>При первом открытии с интернетом DevPulse сохраняет файлы и материалы в браузере.</p>
+    <dl>
+      <dt>Cache-First · Файлы</dt>
+      <dd>Стили, скрипты и иллюстрации берём из кэша. Если файла там нет, запрашиваем его по сети.</dd>
+      <dt>Network-First · Лента и страницы</dt>
+      <dd>Сначала обращаемся к серверу. Без сети показываем сохранённую копию. Для незнакомого адреса есть резервная страница.</dd>
+      <dt>Stale-While-Revalidate · Шпаргалки</dt>
+      <dd>Сразу показываем сохранённые советы и в фоне загружаем новую версию для следующего открытия.</dd>
+    </dl>
+  </dialog>
+  <div id="toast" role="status"></div>
 </body>
 </html>

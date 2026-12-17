@@ -1,27 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102f29">
-  <title>Вы офлайн — DevPulse</title>
-  <link rel="icon" type="image/png" href="/icons/icon-192.png">
-  <style>
-    *{box-sizing:border-box}html,body{min-height:100%;margin:0}body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;color:#f3faef;background:#102f29;background-image:radial-gradient(circle at 82% 10%,rgba(213,244,106,.16),transparent 30rem),radial-gradient(circle at 4% 95%,rgba(240,138,100,.15),transparent 28rem);display:grid;place-items:center;padding:32px}.wrap{width:min(920px,100%);display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}.brand{display:flex;align-items:center;gap:12px;margin-bottom:42px}.brand img{width:46px;height:46px;border-radius:13px}.brand strong{display:block;font-size:23px;letter-spacing:-.035em;line-height:1}.brand small{display:block;margin-top:4px;color:#9fc3b4;font-family:Consolas,monospace;font-size:9px;letter-spacing:.1em}.eyebrow{color:#d5f46a;font-family:Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.12em}h1{margin:16px 0 19px;font:750 clamp(48px,5.6vw,78px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.055em}h1 em{color:#d5f46a;font-weight:400}p{max-width:510px;margin:0;color:#b6d0c4;font-size:17px;line-height:1.65}.actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font:700 13px/1 "Segoe UI",sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease}.btn:hover{transform:translateY(-1px)}.btn-primary{color:#16372f;background:#d5f46a;border:1px solid #d5f46a}.btn-secondary{color:#e5f5eb;background:rgba(255,255,255,.06);border:1px solid rgba(213,244,106,.26)}.hint{margin-top:25px;display:flex;align-items:center;gap:9px;color:#8cb1a2;font-size:12px}.hint i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f08a64;box-shadow:0 0 0 4px rgba(240,138,100,.14)}.art{position:relative;aspect-ratio:1/1;border-radius:32px;overflow:hidden;background:radial-gradient(circle at 70% 23%,#246357,transparent 45%),linear-gradient(150deg,#1a473c,#0d3034);border:1px solid rgba(213,244,106,.19);box-shadow:0 30px 70px rgba(0,0,0,.22)}.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(213,244,106,.23)}.ring.r1{width:88%;height:88%}.ring.r2{width:64%;height:64%;border-color:rgba(213,244,106,.34)}.ring.r3{width:40%;height:40%;border-color:rgba(213,244,106,.56)}.orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100px;height:100px;display:grid;place-items:center;border-radius:50%;background:#d5f46a;box-shadow:0 0 0 14px rgba(213,244,106,.09),0 0 60px rgba(213,244,106,.18);font-size:42px;color:#143c32}.dash{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.025) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(255,255,255,.025) 31px 32px)}.tag{position:absolute;padding:7px 11px;border-radius:999px;background:rgba(9,36,33,.78);border:1px solid rgba(213,244,106,.2);color:#d8f5e2;font-family:Consolas,monospace;font-size:10px;box-shadow:0 7px 20px rgba(0,0,0,.15)}.tag.t1{left:9%;top:14%}.tag.t2{right:6%;top:38%}.tag.t3{left:7%;bottom:13%}.tag b{color:#d5f46a}.badge{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);color:#8bb6a6;font-family:Consolas,monospace;font-size:9px;letter-spacing:.11em;white-space:nowrap}.status{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:6px 11px;border:1px solid rgba(240,138,100,.3);border-radius:999px;color:#ffc1a5;background:rgba(240,138,100,.08);font-size:11px;font-weight:650}.status i{width:6px;height:6px;border-radius:50%;background:#f08a64}@media(max-width:760px){body{padding:24px}.wrap{grid-template-columns:1fr;gap:30px}.art{max-width:380px;width:100%;justify-self:center}.brand{margin-bottom:30px}}@media(prefers-reduced-motion:reduce){.btn{transition:none}}
-  </style>
+  <meta name="theme-color" content="#163c32">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Нет соединения · DevPulse</title>
 </head>
-<body>
-  <div class="wrap">
-    <section>
-      <div class="brand"><img src="/icons/icon-192.png" alt=""><span><strong>DevPulse.</strong><small>ТЕХНИЧЕСКИЙ ДАЙДЖЕСТ</small></span></div>
-      <span class="status"><i></i>СЕТЬ НЕДОСТУПНА</span>
-      <h1>Вы <em>офлайн.</em><br>Но не одни.</h1>
-      <p>Связь с сервером пропала, а этот маршрут ещё не сохранился в кэше. Ранее открытые материалы и шпаргалки остаются на главной — вернитесь туда или попробуйте подключиться снова.</p>
-      <div class="actions"><button id="retryBtn" class="btn btn-primary" type="button">↻ Попробовать снова</button><a class="btn btn-secondary" href="/">На главную →</a></div>
-      <div class="hint"><i></i>Страница offline.html закэширована Service Worker заранее.</div>
-    </section>
-    <div class="art" aria-hidden="true"><div class="dash"></div><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="orb">↯</div><span class="tag t1"><b>static-v2</b> · заранее</span><span class="tag t2">offline.html <b>✓</b></span><span class="tag t3">Network-First → fallback</span><span class="badge">DEV PULSE · 404 NOT FOUND IN CACHE</span></div>
-  </div>
-  <script>document.getElementById('retryBtn').addEventListener('click',()=>location.reload());</script>
+<body class="fallback">
+  <main>
+    <a class="brand" href="/"><img src="/icons/icon-192.png" width="36" height="36" alt="">DevPulse</a>
+    <img class="stack" src="/stack.svg" alt="" width="540" height="300">
+    <h1>Вы офлайн<span>.</span></h1>
+    <p>Этой страницы ещё нет в кэше. Откройте сохранённую ленту или повторите попытку, когда появится интернет.</p>
+    <div class="actions">
+      <a class="primary" href="/">К ленте</a>
+      <button class="outline" onclick="location.reload()">Попробовать снова</button>
+    </div>
+  </main>
 </body>
 </html>

@@ -12,6 +12,7 @@ const APP_SHELL = [
   "/index.html",
   "/offline.html",
   "/styles.css",
+  "/stack.svg",
   "/app.js",
   "/manifest.webmanifest",
   "/icons/icon-192.png",

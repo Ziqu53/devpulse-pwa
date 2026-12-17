@@ -2,7 +2,8 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  const state = { news: [], tips: [], installPrompt: null, loading: false, controllerReady: false, toastTimer: null };
+  const STORAGE_KEY = "devpulse.bookmarks";
+  const state = { news: [], tips: [], saved: readBookmarks(), installPrompt: null, loading: false, controllerReady: false, toastTimer: null };
   const categoryClass = { "Архитектура": "architecture", "Практика": "practice", "UX": "ux", "Стратегии": "strategies", "Производительность": "performance", "Надёжность": "reliability", "PWA": "pwa" };
 
   function showToast(text) {
@@ -40,14 +41,80 @@
     return div;
   }
 
+  function readBookmarks() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (Array.isArray(ids)) return new Set(ids.map(String));
+    } catch { /* Хранилище может быть недоступно в приватном режиме. */ }
+    return new Set();
+  }
+
+  function bindFilters() {
+    $("aboutBtn").addEventListener("click", () => $("about").showModal());
+    $("search").addEventListener("input", () => renderNews(state.news));
+    $("savedOnly").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+      renderNews(state.news);
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === STORAGE_KEY || event.key === null) {
+        state.saved = readBookmarks();
+        renderNews(state.news);
+      }
+    });
+  }
+
+  function bookmark(item) {
+    const id = String(item.id);
+    const button = document.createElement("button");
+    button.className = "save";
+    button.setAttribute("aria-label", "В закладках · " + item.title);
+    button.append($("savedOnly").querySelector("svg").cloneNode(true));
+    function reflect() {
+      button.setAttribute("aria-pressed", String(state.saved.has(id)));
+      button.title = state.saved.has(id) ? "Убрать из закладок" : "Добавить в закладки";
+    }
+    reflect();
+    button.addEventListener("click", () => {
+      if (state.saved.has(id)) state.saved.delete(id);
+      else state.saved.add(id);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.saved]));
+      } catch {
+        showToast("Хранилище недоступно. Закладки действуют до перезагрузки страницы.");
+      }
+      if ($("savedOnly").getAttribute("aria-pressed") === "true") {
+        const index = [...$("newsList").querySelectorAll(".save")].indexOf(button);
+        renderNews(state.news);
+        const buttons = $("newsList").querySelectorAll(".save");
+        (buttons[index] || buttons[index - 1] || $("savedOnly")).focus();
+      } else {
+        reflect();
+        $("savedCount").textContent = state.saved.size;
+      }
+    });
+    return button;
+  }
+
   function renderNews(items) {
     const list = $("newsList");
     list.replaceChildren();
-    if (!items.length) {
-      list.appendChild(emptyState("Пока нет сохранённых новостей. Подключитесь к сети и нажмите «Обновить данные»."));
+    const savedOnly = $("savedOnly").getAttribute("aria-pressed") === "true";
+    const query = $("search").value.trim().toLowerCase();
+    const results = items.filter((item) => {
+      if (savedOnly && !state.saved.has(String(item.id))) return false;
+      return [item.category, item.title, item.summary].some((text) => text.toLowerCase().includes(query));
+    });
+    $("articleCount").textContent = results.length;
+    $("savedCount").textContent = state.saved.size;
+    if (!results.length) {
+      let message = query ? "Ничего не найдено. Попробуйте другое слово." : "Здесь появятся статьи, которые вы добавите в закладки.";
+      if (!items.length) message = "Лента недоступна. Подключитесь к сети и нажмите «Обновить данные».";
+      list.appendChild(emptyState(message));
       return;
     }
-    items.forEach((item, index) => {
+    results.forEach((item) => {
       const card = document.createElement("article");
       card.className = "news-card";
       card.dataset.id = String(item.id);
@@ -57,10 +124,7 @@
       const category = document.createElement("span");
       category.className = `category cat-${categoryClass[item.category] || "practice"}`;
       category.textContent = item.category;
-      const number = document.createElement("span");
-      number.className = "news-index";
-      number.textContent = `#${String(index + 1).padStart(2, "0")}`;
-      top.append(category, number);
+      top.append(category, bookmark(item));
 
       const title = document.createElement("h3");
       title.textContent = item.title;
@@ -68,14 +132,10 @@
       summary.textContent = item.summary;
       const foot = document.createElement("div");
       foot.className = "news-foot";
-      const mark = document.createElement("span");
-      mark.className = "source-mark";
-      const dot = document.createElement("i");
-      mark.append(dot, document.createTextNode("DEV PULSE · LIVE"));
       const reading = document.createElement("span");
       const words = String(item.summary || "").trim().split(/\s+/).filter(Boolean).length;
       reading.textContent = `≈ ${Math.max(1, Math.ceil(words / 18))} мин чтения`;
-      foot.append(mark, reading);
+      foot.append(reading);
       card.append(top, title, summary, foot);
       list.appendChild(card);
     });
@@ -184,12 +244,14 @@
       const [newsResult, tipsResult] = await Promise.all([loadNews(), loadTips()]);
       const elapsed = Math.round(performance.now() - started);
       if (newsResult.ok || tipsResult.ok) {
-        if (!navigator.onLine) {
-          last.textContent = "Офлайн-режим · данные из Cache Storage";
+        if (!newsResult.ok || !tipsResult.ok) {
+          last.textContent = "Часть данных недоступна";
+        } else if (!navigator.onLine) {
+          last.textContent = "Данные из кэша";
         } else {
-          last.textContent = `Ответ за ${elapsed} мс · ${tipsResult.ok ? "советы могли прийти из кэша мгновенно" : "часть данных недоступна"}`;
+          last.textContent = `Ответ за ${elapsed} мс`;
         }
-        if (!initial) showToast(`Данные обновлены за ${elapsed} мс. Советы из кэша отдаются сразу, их свежесть обновляется в фоне (SWR).`);
+        if (!initial && newsResult.ok && tipsResult.ok) showToast(navigator.onLine ? "Лента обновлена." : "Показана последняя сохранённая версия.");
       } else {
         last.textContent = "Нет соединения и нет сохранённых данных";
         if (!initial) showToast("Не удалось получить данные: сети нет, кэш пуст.");
@@ -280,6 +342,7 @@
 
   async function start() {
     setNetworkStatus(navigator.onLine);
+    bindFilters();
     bindInstallPrompt();
     $("refreshBtn").addEventListener("click", () => void refreshAll());
     window.addEventListener("online", () => {
